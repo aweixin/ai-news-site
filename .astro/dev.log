@@ -1,0 +1,71 @@
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Generated 0ms","label":"types","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":"Re-optimizing dependencies because vite config has changed","label":"vite","level":"info"}
+{"message":" astro  v7.1.6 ready in 2685 ms\n┃ Local    http://localhost:4321/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"[200] / 26ms","label":null,"level":"info"}
+{"message":"[200] / 10ms","label":null,"level":"info"}
+{"message":"[200] / 9ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog/chatgpt-vs-claude-for-small-business/ 6ms","label":null,"level":"info"}
+{"message":"Configuration file updated. Restarting...","label":null,"level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Re-optimizing dependencies because lockfile has changed","label":"vite","level":"info"}
+{"message":"server restarted.","label":"vite","level":"info"}
+{"message":"[200] / 21ms","label":null,"level":"info"}
+{"message":"[200] /blog 11ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 8ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 7ms","label":null,"level":"info"}
+{"message":"[200] /blog 17ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 4ms","label":null,"level":"info"}
+{"message":"[200] /blog/chatgpt-vs-claude-for-small-business/ 9ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 13ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 7ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 5ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 4ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 5ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog 6ms","label":null,"level":"info"}
+{"message":"[200] /about 12ms","label":null,"level":"info"}
+{"message":"[200] /_image 241ms","label":null,"level":"info"}
+{"message":"[200] /_image 34ms","label":null,"level":"info"}
+{"message":"[200] / 16ms","label":null,"level":"info"}
+{"message":"[200] / 273ms","label":null,"level":"info"}
+{"message":"[200] / 12ms","label":null,"level":"info"}
+{"message":"[200] / 29ms","label":null,"level":"info"}
+{"message":"[200] /blog 16ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 17ms","label":null,"level":"info"}
+{"message":"[200] /blog/chatgpt-vs-claude-for-small-business/ 12ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/ai-tools/best-ai-writing-tools-2026/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/ai-tools/best-ai-writing-tools-2026/ 19ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/ai-tools/best-ai-image-generator-2026/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/ai-tools/best-ai-image-generator-2026/ 2ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/chatgpt/chatgpt-vs-claude-guide/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/chatgpt/chatgpt-vs-claude-guide/ 1ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/chatgpt/best-chatgpt-plugins-2026/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/chatgpt/best-chatgpt-plugins-2026/ 2ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/ai-for-business/ai-for-small-business-20-hours/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/ai-for-business/ai-for-small-business-20-hours/ 1ms","label":null,"level":"info"}
+{"message":"[200] /blog/chatgpt-vs-claude-for-small-business/ 13ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/ai-news/gpt-5-release-date/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/ai-news/gpt-5-release-date/ 3ms","label":null,"level":"info"}
+{"message":"A `getStaticPaths()` route pattern was matched, but no matching static path was found for requested path `/blog/ai-learn/what-is-ai/`.\n\nPossible dynamic routes being matched: src/pages/blog/[...slug].astro.","label":"router","level":"warn"}
+{"message":"[404] /blog/ai-learn/what-is-ai/ 1ms","label":null,"level":"info"}
+{"message":"[200] / 13ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 8ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 8ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 7ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 9ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog 7ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 14ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 6ms","label":null,"level":"info"}
+{"message":"[200] /about 17ms","label":null,"level":"info"}

@@ -1,0 +1,74 @@
+---
+import { SITE_TITLE, CATEGORIES } from '../consts';
+
+interface Props {
+	showCategories?: boolean;
+}
+const { showCategories = false } = Astro.props;
+---
+
+<header>
+	<nav>
+		<h2><a href="/">{SITE_TITLE}</a></h2>
+		<div class="internal-links">
+			<a href="/blog">Latest</a>
+            {showCategories && CATEGORIES.map((cat) => (
+                <a href={`/blog/?category=${cat.slug}`}>{cat.label}</a>
+            ))}
+			<a href="/about">About</a>
+		</div>
+	</nav>
+</header>
+
+<style>
+	header {
+		margin: 0;
+		padding: 0 1em;
+		background: white;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+	h2 {
+		margin: 0;
+		font-size: 1em;
+	}
+	h2 a,
+	h2 a.active {
+		text-decoration: none;
+		color: var(--accent);
+		font-weight: 700;
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+	}
+	.internal-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2em;
+	}
+	.internal-links a {
+		padding: 1em 0.4em;
+		color: var(--black);
+		border-bottom: 4px solid transparent;
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.internal-links a:hover {
+		border-bottom-color: var(--accent);
+		color: var(--accent);
+	}
+	@media (max-width: 720px) {
+		.internal-links {
+			gap: 0;
+		}
+		.internal-links a {
+			font-size: 0.8em;
+			padding: 0.6em 0.3em;
+		}
+	}
+</style>

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "pubDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "category": {
+      "default": "ai-news",
+      "type": "string",
+      "enum": [
+        "ai-tools",
+        "chatgpt",
+        "ai-for-business",
+        "ai-news",
+        "ai-learn"
+      ]
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readingTime": {
+      "type": "number"
+    },
+    "canonical": {
+      "type": "string",
+      "format": "uri"
+    },
+    "author": {
+      "default": "AI News Hub",
+      "type": "string"
+    },
+    "heroImage": {
+      "type": "string"
+    },
+    "schemaAuthor": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "pubDate"
+  ]
+}

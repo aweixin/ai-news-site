@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE, CATEGORIES } from '../../consts';
+
+const allPosts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+// Category filtering via URL query: /blog/?category=ai-tools
+const { category } = Astro.url.searchParams;
+const posts = category
+	? allPosts.filter((p) => p.data.category === category)
+	: allPosts;
+
+const activeCategory = category
+	? CATEGORIES.find((c) => c.slug === category)
+	: null;
+
+const categoryMap = new Map(CATEGORIES.map((c) => [c.slug, c]));
+const categoriesWithCounts = CATEGORIES.map((c) => ({
+	...c,
+	count: allPosts.filter((p) => p.data.category === c.slug).length,
+}));
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={activeCategory ? `${activeCategory.label} · ${SITE_TITLE}` : `${SITE_TITLE} — Latest Articles`}
+			description={activeCategory ? activeCategory.description : SITE_DESCRIPTION}
+		/>
+	</head>
+	<body>
+		<Header showCategories />
+		<main>
+			<header class="page-head">
+                <h1>{activeCategory ? activeCategory.label : 'All Articles'}</h1>
+                {activeCategory && <p>{activeCategory.description}</p>}
+			</header>
+
+            <nav class="filter-bar" aria-label="Filter by category">
+                <a href="/blog" class={category ? 'filter-link' : 'filter-link active'}>
+                    All <span class="count">{allPosts.length}</span>
+                </a>
+                {categoriesWithCounts.map((c) => (
+                    <a
+                        href={`/blog/?category=${c.slug}`}
+                        class={category === c.slug ? 'filter-link active' : 'filter-link'}
+                    >
+                        {c.label} <span class="count">{c.count}</span>
+                    </a>
+                ))}
+            </nav>
+
+            {posts.length === 0 && (
+                <p class="empty-msg">No articles yet in this category. Check back soon!</p>
+            )}
+
+            {posts.length > 0 && (
+                <section>
+                    <ul>
+                        {posts.map((post) => {
+                            const cat = categoryMap.get(post.data.category);
+                            return (
+                                <li>
+                                    <a href={`/blog/${post.id}/`}>
+                                        {post.data.heroImage && (
+                                            <Image width={720} height={360} src={post.data.heroImage} alt="" />
+                                        )}
+                                        <span class="cat-badge">
+                                            {cat?.label ?? post.data.category}
+                                        </span>
+                                        <h4 class="title">{post.data.title}</h4>
+                                        <p class="date">
+                                            <FormattedDate date={post.data.pubDate} />
+                                        </p>
+                                    </a>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            )}
+		</main>
+		<Footer />
+	</body>
+	<style>
+		main {
+			width: 960px;
+			max-width: calc(100% - 2em);
+			margin: 0 auto;
+		}
+		.page-head {
+			padding: 1.5em 0 0.5em;
+		}
+		.page-head h1 {
+			margin: 0;
+		}
+		.page-head p {
+			color: var(--gray);
+			margin-top: 0.25em;
+		}
+		.filter-bar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4em;
+            margin-bottom: 1.2em;
+		}
+		.filter-link {
+			display: inline-block;
+			padding: 0.35em 0.7em;
+			text-decoration: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.88em;
+            color: var(--gray);
+            transition: all .15s ease;
+		}
+		.filter-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+		}
+		.filter-link.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+		}
+		.filter-link .count {
+			font-size: 0.85em;
+			opacity: 0.7;
+		}
+		.empty-msg {
+			padding: 2em 0;
+            color: var(--gray);
+		}
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1.5rem;
+			list-style-type: none;
+			margin: 0;
+			padding: 0;
+		}
+		ul li {
+            width: calc(33.33% - 1rem);
+		}
+        ul li * {
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+		ul li a {
+            display: block;
+            position: relative;
+		}
+		ul li img {
+			margin-bottom: 0.5rem;
+			border-radius: 10px;
+		}
+		.title {
+			margin: 0 0 0.2em;
+			color: rgb(var(--black));
+			line-height: 1.2;
+            font-size: 0.95em;
+		}
+		.date {
+			margin: 0;
+			color: rgb(var(--gray));
+            font-size: 0.82em;
+		}
+		ul li a:hover .title {
+			color: var(--accent);
+		}
+		ul a:hover img {
+			box-shadow: var(--box-shadow);
+		}
+		.cat-badge {
+            display: inline-block;
+            font-size: 0.72em;
+            font-weight: 700;
+            color: #fff;
+            background: var(--accent);
+            padding: 0.15em 0.45em;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.3em;
+		}
+		@media (max-width: 720px) {
+			ul { gap: 0.6em; }
+            ul li { width: 100%; }
+        }
+	</style>
+</html>

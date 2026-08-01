@@ -1,0 +1,45 @@
+---
+const today = new Date();
+---
+
+<footer>
+	<div class="footer-inner">
+		<p class="copyright">&copy; {today.getFullYear()} AI News Hub. All rights reserved.</p>
+		<div class="footer-links">
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms</a>
+        </div>
+	</div>
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 4em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
+		color: var(--gray);
+		text-align: center;
+		margin-top: 3em;
+	}
+	.footer-inner {
+		max-width: 800px;
+		margin: 0 auto;
+	}
+	.copyright {
+		margin: 0 0 0.5em;
+	}
+	.footer-links {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 1em;
+	}
+	.footer-links a {
+		text-decoration: none;
+		color: var(--gray);
+		font-size: 0.85em;
+	}
+	.footer-links a:hover {
+		color: var(--accent);
+	}
+</style>
